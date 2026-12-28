@@ -1,0 +1,156 @@
+// Bookmaker book template for PDF (6 x 9 in). Pandoc fills the $$...$$ fields; Typst sets the pages.
+// The source text calls these, in this order:
+//   #show: frontmatter, #copyrightpage[..], #contents(), #show: mainmatter, #chaptermeta[..] (one per chapter),
+//   #show: backmatter, #indexlist[ #ixentry(name, labels) .. ]
+#set terms(hanging-indent: 1.5em)
+#set table(inset: 6pt, stroke: none)
+#let horizontalRule = line(start: (25%,0%), end: (75%,0%))
+#let horizontalrule = horizontalRule
+#set smartquote(enabled: false)
+
+#let book-title = [$title$]
+#let book-subtitle = $if(subtitle)$[$subtitle$]$else$none$endif$
+#let book-editor = $if(editor)$[$editor$]$else$none$endif$
+#let book-series = $if(series)$[$series$]$else$none$endif$
+#let book-date = "$date$"
+#let accent = rgb("#f68212")
+#let muted = luma(30%)
+
+#set document(
+  title: [$title$$if(subtitle)$: $subtitle$$endif$],
+  author: ($for(author)$"$author$",$endfor$),
+$if(description)$
+  description: [$description$],
+$endif$
+)
+#set text(lang: "$if(lang)$$lang$$else$en$endif$", font: "Libertinus Serif", size: 10.5pt, hyphenate: false)
+#set par(justify: false, leading: 0.68em, spacing: 1.2em)
+#set page(
+  width: 6in, height: 9in,
+  margin: (inside: 0.8in, outside: 0.65in, top: 0.85in, bottom: 0.85in),
+  header: none, footer: none,
+)
+// Web addresses are underlined; links inside the book (contents, index) are not.
+#show link: it => if type(it.dest) == str { underline(it) } else { it }
+
+// True on the empty left-hand page that may fall between the front matter and chapter 1.
+#let on-blank() = {
+  let a = query(<front-end>)
+  let b = query(<main-start>)
+  a.len() > 0 and b.len() > 0 and here().page() > a.first().location().page() and here().page() < b.first().location().page()
+}
+// Running header: book title on left-hand pages, chapter title on right-hand pages, nothing where a part begins.
+#let running-header = context {
+  let p = here().page()
+  if on-blank() { return }
+  if query(heading.where(level: 1)).any(h => h.location().page() == p) { return }
+  let before = query(heading.where(level: 1).before(here()))
+  if before.len() == 0 { return }
+  set text(size: 8.5pt, fill: muted)
+  if calc.even(p) { align(left, emph(book-title)) } else { align(right, emph(before.last().body)) }
+}
+// Page number at the foot of the page; none on the copyright page.
+#let folio = context {
+  let c = query(<copyright>)
+  if c.len() > 0 and c.first().location().page() == here().page() { return }
+  if on-blank() { return }
+  align(center, text(size: 9pt, counter(page).display()))
+}
+
+#set heading(numbering: "1")
+#show heading.where(level: 1): it => {
+  pagebreak(weak: true)
+  if it.has("label") and it.label == <copyright> {
+    v(1fr)
+    block(below: 1em, text(size: 8.5pt, weight: "bold", it.body))
+  } else {
+    v(0.7in)
+    if it.numbering != none {
+      block(below: 0.9em, text(size: 9pt, weight: "regular", fill: muted, tracking: 0.08em)[Chapter #numbering("1", ..counter(heading).at(it.location()))])
+    }
+    block(below: 0.4in, text(size: 20pt, weight: "bold", it.body))
+  }
+}
+#show heading.where(level: 2): it => block(above: 1.8em, below: 0.9em, text(size: 12.5pt, weight: "bold", it.body))
+#show outline.entry.where(level: 1): set block(above: 0.85em)
+
+#let frontmatter(body) = {
+  set page(numbering: "i", header: running-header, footer: folio)
+  body
+}
+#let copyrightpage(body) = {
+  set text(size: 8.5pt)
+  set par(leading: 0.55em, spacing: 0.75em)
+  body
+}
+#let contents() = outline(title: [Contents], depth: 1)
+#let mainmatter(body) = {
+  [#metadata(none)<front-end>]
+  pagebreak(to: "odd", weak: true)
+  set page(numbering: "1")
+  counter(page).update(1)
+  [#metadata(none)<main-start>]
+  body
+}
+#let chaptermeta(body) = block(below: 1.7em, inset: (left: 0.9em, y: 0.15em), stroke: (left: 1.5pt + accent), {
+  set text(size: 8.5pt, fill: muted)
+  set par(leading: 0.55em, spacing: 0.55em)
+  body
+})
+#let backmatter(body) = body
+#let indexlist(body) = {
+  set text(size: 8.5pt)
+  set par(leading: 0.5em, spacing: 0.55em)
+  columns(2, gutter: 1.6em, body)
+}
+// Index entry: the name, then the page numbers of its marks without repeats, each a link to that page.
+#let ixentry(name, labels) = context {
+  let pages = ()
+  let out = ()
+  for l in labels {
+    let p = counter(page).at(l).first()
+    if p not in pages {
+      pages.push(p)
+      out.push(link(l, str(p)))
+    }
+  }
+  par(hanging-indent: 1em)[#name#h(0.5em)#out.join(", ")]
+}
+
+// Cover (text only)
+#page(margin: (x: 0.75in, top: 1in, bottom: 0.9in))[
+  #pdf.artifact(rect(width: 0.9in, height: 5pt, fill: accent))
+  #v(0.15in)
+  #if book-series != none { text(size: 8.5pt, tracking: 0.09em, fill: muted, upper(book-series)) }
+  #v(1.5in)
+  #par(leading: 0.5em, text(size: 30pt, weight: "bold", book-title))
+  #if book-subtitle != none { v(0.1in); text(size: 15pt, style: "italic", fill: muted, book-subtitle) }
+  #v(1fr)
+  #if book-editor != none { text(size: 13pt)[Edited by #book-editor] }
+]
+#page[]
+
+// Half-title (page i)
+#page[
+  #counter(page).update(1)
+  #v(2in)
+  #align(center, text(size: 15pt, book-title))
+]
+#page[]
+
+// Title page
+#page[
+  #v(1.6in)
+  #align(center)[
+    #show title: set text(size: 24pt, weight: "bold")
+    #title(book-title)
+    #if book-subtitle != none { v(0.05in); text(size: 14pt, style: "italic", book-subtitle) }
+    #v(0.6in)
+    #if book-editor != none { text(size: 13pt)[Edited by #book-editor] }
+    #v(1fr)
+    #if book-series != none { text(size: 10pt, book-series); linebreak() }
+    #text(size: 10pt, book-date.slice(0, 4))
+  ]
+]
+
+$body$

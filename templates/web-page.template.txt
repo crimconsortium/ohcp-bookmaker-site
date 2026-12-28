@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="$if(lang)$$lang$$else$en$endif$">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="$tool-name$ $tool-version$ (Pandoc)">
+$if(editor)$
+<meta name="author" content="$editor$ (editor)">
+$endif$
+$if(date)$
+<meta name="dcterms.date" content="$date$">
+$endif$
+$if(description)$
+<meta name="description" content="$description$">
+$endif$
+$if(rights)$
+<meta name="dcterms.rights" content="$rights$">
+$endif$
+<title>$pagetitle$$if(subtitle)$: $subtitle$$endif$</title>
+<style>
+$book-css$
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the start of the book</a>
+<header class="cover">
+$if(series)$
+<p class="series">$series$</p>
+$endif$
+<h1 class="title">$title$</h1>
+$if(subtitle)$
+<p class="subtitle">$subtitle$</p>
+$endif$
+$if(editor)$
+<p class="editor">Edited by $editor$</p>
+$endif$
+$if(date)$
+<p class="date">$date$</p>
+$endif$
+</header>
+$if(toc)$
+<nav id="TOC" aria-labelledby="toc-title">
+<h2 id="toc-title">Contents</h2>
+$table-of-contents$
+</nav>
+$endif$
+<main id="main">
+<!--BOOK-->
+$body$
+<!--/BOOK-->
+</main>
+<footer class="book-end">
+<p><a href="#TOC">Back to the contents</a></p>
+</footer>
+</body>
+</html>

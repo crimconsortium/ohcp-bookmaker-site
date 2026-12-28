@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OHCP Bookmaker: make your own book of criminology interviews</title>
+<meta name="description" content="A free tool for making your own edited volume from the Oral History of Criminology Project interviews. Choose interviews, put them in order, write a short introduction and download the book as a web page, EPUB, Word, Markdown or PDF.">
+<link rel="canonical" href="https://ohcpbookmaker.crimconsortium.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OHCP Bookmaker">
+<meta property="og:title" content="OHCP Bookmaker: make your own book of criminology interviews">
+<meta property="og:description" content="A free tool for making your own edited volume from the Oral History of Criminology Project interviews. Choose interviews, put them in order, write a short introduction and download the book as a web page, EPUB, Word, Markdown or PDF.">
+<meta property="og:url" content="https://ohcpbookmaker.crimconsortium.com/">
+<meta property="og:image" content="https://ohcpbookmaker.crimconsortium.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="OHCP Bookmaker: make your own book of criminology interviews">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"OHCP Bookmaker","url":"https://ohcpbookmaker.crimconsortium.com/","description":"A free tool for making your own edited volume from the Oral History of Criminology Project interviews. Choose interviews, put them in order, write a short introduction and download the book as a web page, EPUB, Word, Markdown or PDF.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"CrimConsortium","url":"https://crimconsortium.com/"},"isBasedOn":"https://www.criminologystories.com/"}</script>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f68212'/%3E%3Cpath d='M9 7h11a3 3 0 0 1 3 3v15H12a3 3 0 0 1-3-3z' fill='%23ffffff'/%3E%3Cpath d='M12 12h8M12 16h8' stroke='%23f68212' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="brand/fonts.css">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{"imports":{"@bjorn3/browser_wasi_shim":"./vendor/wasi-shim/index.js"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<aside class="site-notice" id="site-notice" aria-label="Notice about this site" hidden><p class="wrap" id="site-notice-text"></p></aside>
+
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <div class="brand">
+        <img class="logo-light" src="brand/consortium.png" alt="" width="44" height="44">
+        <img class="logo-dark" src="brand/consortium-dark.png" alt="" width="44" height="44">
+        <h1 id="tool-name">Bookmaker</h1>
+      </div>
+      <p id="tagline" class="tagline"></p>
+    </div>
+    <div class="file-actions" role="group" aria-label="Your book file and display">
+      <button type="button" class="btn quiet" id="btn-open">Open a book file</button>
+      <input type="file" id="file-open" accept=".json,application/json" hidden>
+      <button type="button" class="btn quiet" id="btn-save">Save book file</button>
+      <button type="button" class="btn quiet" id="btn-new">Start a new book</button>
+      <button type="button" class="icon-btn" id="btn-theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></g></svg></button>
+    </div>
+  </div>
+</header>
+
+<nav class="stepnav" aria-label="Steps">
+  <ol class="wrap steps" id="steps">
+    <li><a href="#choose" data-step="choose"><span class="n" aria-hidden="true">1</span><span class="t">Choose</span></a></li>
+    <li><a href="#arrange" data-step="arrange"><span class="n" aria-hidden="true">2</span><span class="t">Arrange</span></a></li>
+    <li><a href="#describe" data-step="describe"><span class="n" aria-hidden="true">3</span><span class="t">Title and introduction</span></a></li>
+    <li><a href="#download" data-step="download"><span class="n" aria-hidden="true">4</span><span class="t">Preview and download</span></a></li>
+  </ol>
+</nav>
+
+<main id="main" class="wrap" tabindex="-1">
+  <div id="notice" class="notice" hidden>
+    <p id="notice-text"></p>
+    <button type="button" class="btn quiet small" id="notice-close">Dismiss</button>
+  </div>
+  <p id="loading" role="status">Loading the collection…</p>
+
+  <section id="step-choose" aria-labelledby="h-choose" hidden>
+    <p class="eyebrow">Step 1 of 4</p>
+    <h2 id="h-choose" tabindex="-1">Choose <span data-w="plural">entries</span></h2>
+    <p class="lede">Pick the <span data-w="plural">entries</span> for your volume. Each one goes in whole, as its own chapter. A volume needs at least <span data-w="min">three entries</span>; there is no largest number. About <span data-w="guide">50,000</span> words makes a book that is easy to hold and read; that figure is a guide, not a limit.</p>
+    <div class="controls">
+      <div class="field grow">
+        <label for="q">Search by name, interviewer, year, place or topic</label>
+        <input type="search" id="q" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="sort">Order the list by</label>
+        <select id="sort">
+          <option value="name">Surname, A to Z</option>
+          <option value="year">Year, earliest first</option>
+          <option value="year-desc">Year, latest first</option>
+          <option value="short">Length, shortest first</option>
+          <option value="long">Length, longest first</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="only-chosen"> <span>Show only what I have chosen</span></label>
+    </div>
+    <p id="result-count" class="count" role="status"></p>
+    <ul id="results" class="rows"></ul>
+  </section>
+
+  <section id="step-arrange" aria-labelledby="h-arrange" hidden>
+    <p class="eyebrow">Step 2 of 4</p>
+    <h2 id="h-arrange" tabindex="-1">Arrange the chapters</h2>
+    <p class="lede">This is the order the chapters will have in your book. Use the buttons, or drag a row.</p>
+    <div class="quick" id="quick-order" role="group" aria-label="Put all chapters in order">
+      <button type="button" class="btn quiet" data-order="name">Order by surname</button>
+      <button type="button" class="btn quiet" data-order="year">Order by year</button>
+    </div>
+    <ol id="order" class="rows order"></ol>
+    <p id="order-empty" class="empty" hidden>Nothing chosen yet. <a href="#choose">Go to Choose</a> to pick what goes in your book.</p>
+  </section>
+
+  <section id="step-describe" aria-labelledby="h-describe" hidden>
+    <p class="eyebrow">Step 3 of 4</p>
+    <h2 id="h-describe" tabindex="-1">Title and introduction</h2>
+    <p class="lede">Every book needs a title, an editor and a short introduction. These three are required before you can download, along with at least <span data-w="min">three entries</span>.</p>
+    <form id="describe-form" novalidate>
+      <div class="field">
+        <label for="f-title">Title <span class="req">(required)</span></label>
+        <p class="hint" id="h-title">A title that says what ties this volume together.</p>
+        <input type="text" id="f-title" maxlength="300" aria-describedby="h-title e-title" aria-required="true" autocomplete="off">
+        <p class="error" id="e-title" hidden>Add a title.</p>
+      </div>
+      <div id="suggest" class="suggest" hidden>
+        <h3 id="h-suggest">Title ideas</h3>
+        <p class="hint">Built from topics your chosen <span data-w="plural">entries</span> share. Use one as a starting point and make it your own.</p>
+        <ul id="suggest-list" aria-labelledby="h-suggest"></ul>
+      </div>
+      <div class="field">
+        <label for="f-subtitle">Subtitle <span class="opt">(optional)</span></label>
+        <input type="text" id="f-subtitle" maxlength="300" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="f-editor">Editor's name <span class="req">(required)</span></label>
+        <p class="hint" id="h-editor">Your name as it should appear on the title page.</p>
+        <input type="text" id="f-editor" maxlength="200" aria-describedby="h-editor e-editor" aria-required="true" autocomplete="name">
+        <p class="error" id="e-editor" hidden>Add the editor's name.</p>
+      </div>
+      <div class="field">
+        <label for="f-intro">Editor's introduction <span class="req">(required)</span></label>
+        <p class="hint" id="h-intro"><strong id="intro-prompt"></strong> Write at least 100 words; 150 to 300 is a good length. Plain text only. Leave a blank line to start a new paragraph.</p>
+        <textarea id="f-intro" rows="10" maxlength="20000" aria-describedby="h-intro intro-count e-intro" aria-required="true"></textarea>
+        <p class="count" id="intro-count" role="status"></p>
+        <p class="error" id="e-intro" hidden>The introduction needs at least 100 words.</p>
+      </div>
+      <div class="field">
+        <label for="f-about">About the editor <span class="opt">(optional)</span></label>
+        <p class="hint" id="h-about">One or two sentences about you, printed at the back of the book.</p>
+        <textarea id="f-about" rows="3" maxlength="5000" aria-describedby="h-about"></textarea>
+      </div>
+    </form>
+  </section>
+
+  <section id="step-download" aria-labelledby="h-download" hidden>
+    <p class="eyebrow">Step 4 of 4</p>
+    <h2 id="h-download" tabindex="-1">Preview and download</h2>
+    <h3 id="h-check">Before you download</h3>
+    <ul id="checklist" class="checklist" aria-labelledby="h-check"></ul>
+    <div id="guidance" class="guidance"></div>
+    <div class="build-actions">
+      <button type="button" class="btn" id="btn-preview">Preview the book</button>
+      <button type="button" class="btn primary" id="btn-build">Make my book</button>
+    </div>
+    <p class="hint" id="build-hint">Your book is made on your own computer, in this browser tab. Nothing you write is sent anywhere. To fetch the transcripts you choose, your browser asks this site for their files, as it does for any page; nothing else about your book leaves your computer. The first time, the browser fetches the two converter programs (about <span id="dl-size">37</span> MB), so allow a minute.</p>
+    <div id="progress" class="progress" hidden>
+      <p id="progress-text" role="status"></p>
+      <progress id="progress-bar" max="100" value="0" aria-labelledby="progress-text"></progress>
+    </div>
+    <div id="build-error" class="error-box" role="alert" hidden></div>
+    <section id="files" aria-labelledby="h-files" hidden>
+      <h3 id="h-files" tabindex="-1">Your book</h3>
+      <p id="files-summary"></p>
+      <p><a class="btn primary" id="dl-zip">Download everything (.zip)</a></p>
+      <ul id="file-list" class="file-list"></ul>
+    </section>
+    <section id="preview" aria-labelledby="h-preview" hidden>
+      <h3 id="h-preview" tabindex="-1">Preview</h3>
+      <p class="hint">This is the web page version of your book. The PDF, EPUB, Word and Markdown files hold the same text. <a id="preview-open" target="_blank" rel="noopener noreferrer">Open the preview in a new tab</a>.</p>
+      <iframe id="preview-frame" title="Preview of your book"></iframe>
+    </section>
+  </section>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="wrap bar-in">
+    <div class="tally">
+      <p id="tally-text" role="status"></p>
+      <div class="meter" aria-hidden="true"><span class="fill" id="meter-fill"></span><span class="mark" id="meter-mark"></span></div>
+      <p id="save-status" class="save-status" role="status"></p>
+    </div>
+    <div class="nav-buttons">
+      <button type="button" class="btn" id="btn-back">Back</button>
+      <button type="button" class="btn primary" id="btn-next">Next</button>
+    </div>
+  </div>
+</div>
+
+<p id="announce" class="vh" role="status"></p>
+
+<footer class="foot">
+  <div class="wrap">
+    <p id="foot-collection"></p>
+    <p>Provided by CrimConsortium in support of open criminology. This tool is open source (MIT licence) and reuses Pandoc and Typst to make the files. <a href="guide.html" target="_blank" rel="noopener">How to use this tool</a> and <a href="licences.html" target="_blank" rel="noopener">Licences and source code</a> open in a new tab.</p>
+  </div>
+</footer>
+
+<dialog id="dlg-new" aria-labelledby="dlg-new-h">
+  <h2 id="dlg-new-h">Start a new book?</h2>
+  <p>This clears the book you are working on from this browser. To keep it, save its book file first.</p>
+  <div class="dlg-actions">
+    <button type="button" class="btn" id="dlg-new-save">Save book file first</button>
+    <button type="button" class="btn" id="dlg-new-cancel">Keep working</button>
+    <button type="button" class="btn primary" id="dlg-new-ok">Start a new book</button>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,20 @@
+/* Kept light on purpose: reading apps apply the reader's own font, size and colours. */
+body{line-height:1.5;margin:0 5%}
+h1,h2,h3{line-height:1.25;text-align:left}
+h1{margin:2em 0 1em}
+h2{margin:1.5em 0 .8em}
+p{margin:0 0 .8em}
+sup{line-height:0;font-size:.75em}
+section.titlepage{text-align:center;margin-top:20%}
+section.titlepage h1{font-size:2em;margin:0 0 .4em;text-align:center}
+section.titlepage .series{font-size:.8em;letter-spacing:.08em;text-transform:uppercase;margin-bottom:3em}
+section.titlepage .subtitle{font-style:italic;font-size:1.2em;margin-bottom:3em}
+section.titlepage .editor{font-size:1.1em}
+section.titlepage .date{font-size:.9em;margin-top:3em}
+section.titlepage .rights{font-size:.8em;margin-top:3em}
+section#copyright{font-size:.85em}
+.header-section-number{font-weight:normal}
+.chapter-meta{font-size:.85em;border-left:.25em solid;padding:.2em 0 .2em 1em;margin:0 0 1.5em}
+.chapter-meta p{margin:0 0 .3em}
+.index-list ul{list-style:none;margin:0;padding:0}
+.index-list li{margin:0 0 .5em 1.2em;text-indent:-1.2em}

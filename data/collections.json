@@ -1,0 +1,11 @@
+{
+  "schema": "bookmaker-collections/1",
+  "collections": [
+    {
+      "id": "ohcp",
+      "name": "Oral History of Criminology Project",
+      "path": "data/ohcp/"
+    }
+  ],
+  "notice": "Beta. The wording inside the books is a draft and may change."
+}

@@ -1,0 +1,71 @@
+/* Book page. No scripts, no outside fonts or files: this page works offline and can be saved as one file. */
+:root{--paper:#f7f5f1;--ink:#0e0e0e;--muted:#5a5750;--rule:#d4cfc2;--accent:#984904;--brand:#f68212;--panel:#ece8df}
+@media (prefers-color-scheme:dark){:root{--paper:#090909;--ink:#f5f1e9;--muted:#c1bbb1;--rule:#413d38;--accent:#ffa351;--panel:#24221f}}
+*{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Charter,"Bitstream Charter","Sitka Text",Cambria,Georgia,"Times New Roman",serif;line-height:1.65;overflow-wrap:break-word}
+header.cover,nav#TOC,main,footer.book-end{max-width:36rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--accent);text-decoration-thickness:.06em;text-underline-offset:.15em}
+a:hover{text-decoration-thickness:.12em}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:2px}
+.skip-link{position:absolute;left:-999rem;top:0;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:10}
+.skip-link:focus{left:.5rem;top:.5rem}
+h1,h2,h3,h4{line-height:1.2;font-weight:700;text-wrap:balance}
+p{margin:0 0 1em}
+sup{line-height:0;font-size:.75em}
+
+/* Cover */
+header.cover{padding-top:16vh;padding-bottom:10vh;border-bottom:1px solid var(--rule)}
+header.cover .series{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 2.5rem;padding-top:.9rem;border-top:.3rem solid var(--brand);display:inline-block}
+header.cover h1{font-size:clamp(2.1rem,7vw,3.1rem);margin:0 0 .6rem;letter-spacing:-.01em}
+header.cover .subtitle{font-size:1.3rem;font-style:italic;color:var(--muted);margin:0 0 2.5rem}
+header.cover .editor{font-size:1.1rem;margin:0 0 .25rem}
+header.cover .date{color:var(--muted);font-size:.9rem;margin:0}
+
+/* Contents */
+nav#TOC{padding-top:3rem;padding-bottom:3rem;border-bottom:1px solid var(--rule)}
+nav#TOC h2{font-size:1.5rem;margin:0 0 1rem}
+nav#TOC ul{list-style:none;margin:0;padding:0}
+nav#TOC li{margin:0;border-top:1px solid var(--rule)}
+nav#TOC li:last-child{border-bottom:1px solid var(--rule)}
+nav#TOC a{display:flex;gap:.9rem;padding:.55rem 0;text-decoration:none;color:var(--ink)}
+nav#TOC a:hover{color:var(--accent);text-decoration:underline}
+nav#TOC .toc-section-number{flex:0 0 1.6rem;color:var(--muted);font-variant-numeric:tabular-nums}
+nav#TOC a:not(:has(.toc-section-number)){padding-left:2.5rem}
+
+/* Parts of the book */
+main>section{padding:4rem 0 1rem;border-bottom:1px solid var(--rule)}
+main>section:last-child{border-bottom:0}
+main>section>h2{font-size:1.9rem;margin:0 0 1.5rem}
+main>section>h2 .header-section-number{display:block;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+main>section>h2 .header-section-number::before{content:"Chapter "}
+main h3{font-size:1.25rem;margin:2.5rem 0 1rem}
+section#copyright{font-size:.85rem;color:var(--muted);padding-top:3rem}
+section#copyright>h2{font-size:1rem;letter-spacing:.02em}
+section#copyright p{margin-bottom:.7em}
+.chapter-meta{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:.82rem;line-height:1.5;color:var(--muted);background:var(--panel);border-left:.25rem solid var(--brand);padding:.8rem 1rem;margin:0 0 2rem}
+.chapter-meta p{margin:0 0 .35em}
+.chapter-meta p:last-child{margin:0}
+
+/* Index */
+section#index{font-size:.88rem;line-height:1.45}
+.index-list ul{list-style:none;margin:0;padding:0}
+.index-list li{margin:0 0 .45rem;padding-left:1.2rem;text-indent:-1.2rem;break-inside:avoid}
+.index-list a{display:inline-block;min-width:1.5rem;line-height:1.5rem;text-align:center;text-indent:0}
+@media (min-width:44rem){.index-list ul{columns:2;column-gap:2.2rem}}
+
+footer.book-end{padding-top:2rem;padding-bottom:5rem;font-size:.85rem}
+
+@media print{
+  html{font-size:10.5pt}
+  body{background:#fff;color:#000}
+  .skip-link,footer.book-end{display:none}
+  header.cover,nav#TOC,main{max-width:none;padding:0}
+  header.cover{padding-top:30vh;break-after:page;border:0}
+  nav#TOC{break-after:page;border:0}
+  main>section{break-before:page;border:0;padding-top:0}
+  section#copyright{break-before:auto}
+  a{color:inherit}
+  .index-list ul{columns:2}
+  .chapter-meta{background:none}
+}

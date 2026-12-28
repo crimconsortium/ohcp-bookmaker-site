@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ohcpbookmaker.crimconsortium.com/sitemap.xml
