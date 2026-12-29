@@ -1,0 +1,20 @@
+/* OHCP Bookmaker: load after app.css. Tool screens only; never copy any of this into templates/ or lib/. */
+:root, :root.dark {
+  --paper: var(--ohcp-paper); --surface: var(--ohcp-paper); --ink: var(--ohcp-ink); --muted: var(--ohcp-ink-3); --rule: var(--ohcp-rule); --panel: var(--ohcp-paper-2);
+  --orange: var(--ohcp-ink); --orange-hover: var(--ohcp-ink-2); --on-orange: var(--ohcp-paper); --burnt: var(--ohcp-ink); --highlight: var(--ohcp-paper-2);
+  --serif: var(--ohcp-serif); --sans: var(--ohcp-sans); --shadow: none;
+}
+.wrap { width: 100%; padding-inline: var(--ohcp-gutter); }
+.tagline, .lede, .hint, .guidance p, .progress, .error-box, .file-list, .prose { max-width: none; }
+.brand h1 { font-style: italic; font-weight: 400; font-size: var(--ohcp-text-lg); letter-spacing: normal; }
+h2 { font-size: var(--ohcp-text-xl); }
+.prose h1 { font-size: var(--ohcp-text-2xl); }
+.eyebrow { font-size: var(--ohcp-text-label); font-weight: 600; letter-spacing: var(--ohcp-caps); color: var(--ohcp-ink-3); }
+.btn { border-color: var(--ohcp-rule-strong); }
+.steps a { font-size: var(--ohcp-text-xs); font-weight: 600; letter-spacing: var(--ohcp-caps); text-transform: uppercase; border-bottom-width: 2px; }
+.steps .n { letter-spacing: 0; }
+.btn, .icon-btn, .notice, .suggest, .guidance p, .error-box, .file-list, #preview-frame, dialog, .meter, .meter .fill, progress, .skip, input[type="text"], input[type="search"], select, textarea { border-radius: var(--ohcp-radius); }
+.meter { border-color: var(--ohcp-rule-strong); }
+.meter .mark { box-shadow: 0 0 0 2px var(--ohcp-paper); }
+progress { box-shadow: inset 0 0 0 1px var(--ohcp-rule-strong); }
+progress::-webkit-progress-bar { background: transparent; }
