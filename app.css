@@ -157,8 +157,6 @@ progress::-webkit-progress-bar { background: var(--panel); } progress::-webkit-p
   .nav-buttons .btn { padding-inline: .8rem; }
 }
 
-.foot { border-top: 1px solid var(--rule); padding: 1.25rem 0 2rem; color: var(--muted); font-size: .95rem; }
-.foot p { margin: 0 0 .4rem; }
 
 dialog { border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink); padding: 1.5rem; max-width: min(32rem, calc(100% - 2rem)); }
 dialog::backdrop { background: rgb(0 0 0 / .5); }

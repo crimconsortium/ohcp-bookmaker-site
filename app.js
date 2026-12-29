@@ -30,6 +30,11 @@ const metaLine = (it) => { const who = it.people?.interviewers || []; const part
   if (year(it)) parts.push(year(it)); parts.push(num(it.words) + ' words', 'about ' + pagesFor(it.words) + ' pages'); return parts.join(' · '); };
 const totals = () => { const items = book.items.map((id) => byId.get(id)); return {n: items.length, words: items.reduce((a, i) => a + i.words, 0)}; };
 const noun = (n) => (n === 1 ? UI.item_singular : UI.item_plural);
+// The size of the collection in its own words, such as "Interviews with 142 ..., plus two ...": {type} is how many items are of that type.
+const countLine = () => { const n = {}; for (const i of catalog.items) n[i.type] = (n[i.type] || 0) + 1; return UI.count_line ? UI.count_line.replace(/\{(\w+)\}/g, (_, t) => numWord(n[t] || 0)) : `${num(catalog.items.length)} ${noun(catalog.items.length)} in the collection`; };
+// Items that hold the same text (one recording listed under two names), and those of them that are both in the book.
+const sameLine = (it) => (it.same_as && byId.has(it.same_as) && UI.same_line ? UI.same_line.replace('{title}', byId.get(it.same_as).title) : '');
+const twice = () => (UI.same_both ? book.items.map((id) => byId.get(id)).filter((i) => i.same_as && i.id < i.same_as && book.items.includes(i.same_as)).map((i) => UI.same_both.replace('{title}', i.title).replace('{title2}', byId.get(i.same_as).title)) : []);
 // The fewest entries a book may have. A collection can set its own figure ("min_items" in its screen wording); three is the default,
 // because an edited volume brings several voices together. There is no largest number.
 const minItems = () => (Number.isInteger(UI.min_items) && UI.min_items > 0 ? UI.min_items : 3);
@@ -120,7 +125,7 @@ function renderChoose() {
     if (only && !chosen.has(it.id)) continue; const also = matches(it, tokens); if (!also) continue;
     const isIn = chosen.has(it.id);
     rows.push(el('li', {class: 'row' + (isIn ? ' chosen' : ''), 'data-id': it.id},
-      el('div', {class: 'row-main'}, el('h3', {class: 'row-title', text: it.title}), el('p', {class: 'row-meta', text: metaLine(it)}),
+      el('div', {class: 'row-main'}, el('h3', {class: 'row-title', text: it.title}), el('p', {class: 'row-meta', text: metaLine(it)}), sameLine(it) ? el('p', {class: 'row-match', text: sameLine(it)}) : null,
         (it.keywords || []).length ? el('p', {class: 'row-tags', text: it.keywords.slice(0, 5).join(', ')}) : null,
         also.length ? el('p', {class: 'row-match', text: 'Also mentions: ' + also.slice(0, 4).join(', ')}) : null),
       el('div', {class: 'row-actions'},
@@ -129,14 +134,14 @@ function renderChoose() {
   }
   $('results').replaceChildren(...rows);
   const total = catalog.items.length;
-  $('result-count').textContent = rows.length === total ? `${num(total)} ${noun(total)} in the collection` : rows.length ? `Showing ${num(rows.length)} of ${num(total)} ${UI.item_plural}` : `No ${UI.item_plural} match. Try a different word, or clear the search.`;
+  $('result-count').textContent = rows.length === total ? countLine() : rows.length ? `Showing ${num(rows.length)} of ${num(total)} ${UI.entry_plural || UI.item_plural}` : `No ${UI.item_plural} match. Try a different word, or clear the search.`;
 }
 function addButton(it, isIn) { return el('button', {type: 'button', class: 'btn small' + (isIn ? ' added' : ''), 'data-toggle': it.id, 'aria-label': (isIn ? 'Remove ' : 'Add ') + it.title + (isIn ? ' from the book' : ' to the book'), text: isIn ? 'Remove' : 'Add'}); }
 $('results').addEventListener('click', (e) => {
   const b = e.target.closest('[data-toggle]'); if (!b) return; const id = b.dataset.toggle; const it = byId.get(id); const i = book.items.indexOf(id);
   if (i >= 0) book.items.splice(i, 1); else book.items.push(id);
   const row = b.closest('.row'); row.classList.toggle('chosen', i < 0); const nb = addButton(it, i < 0); b.replaceWith(nb); nb.focus();
-  changed();
+  changed(); if (i < 0 && it.same_as && twice().length) notice(twice()[0]);
 });
 let qTimer; $('q').addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(renderChoose, 120); });
 $('sort').addEventListener('change', renderChoose); $('only-chosen').addEventListener('change', renderChoose);
@@ -217,7 +222,7 @@ function renderDownload() {
   const reqs = requirements(); const ready = reqs.every((r) => r.ok); const {n, words} = totals(); const guide = UI.word_guide || 50000;
   $('checklist').replaceChildren(...reqs.map((r) => el('li', {class: r.ok ? 'done' : 'todo'}, el('span', {class: 'state', text: r.ok ? 'Done' : 'To do'}), el('span', {class: 'what'}, el('span', {text: r.label}),
     r.ok ? null : el('a', {href: '#' + r.to, 'data-focus': r.focus, text: 'Fix this'})))));
-  const notes = []; const est = built?.pages || estimatePages(words, n);
+  const notes = twice(); const est = built?.pages || estimatePages(words, n);
   if (n && words > guide * 1.1) notes.push(`This volume has ${num(words)} words. About ${num(guide)} is the suggested length for a book that is easy to hold and read. You can still download it as it is, or split it into two volumes.`);
   if (n && est < BOOK_PAGES) notes.push(`This volume comes to ${built?.pages ? '' : 'about '}${est} pages. A common definition of a book (UNESCO’s) is at least ${BOOK_PAGES} pages, not counting the cover. You can still download it; adding ${UI.item_plural} would bring it up to book length.`);
   $('guidance').replaceChildren(...notes.map((t) => el('p', {text: t})));
@@ -308,7 +313,7 @@ async function start() {
   for (const n of document.querySelectorAll('[data-w="plural"]')) n.textContent = UI.item_plural;
   for (const n of document.querySelectorAll('[data-w="guide"]')) n.textContent = num(UI.word_guide || 50000);
   for (const n of document.querySelectorAll('[data-w="min"]')) n.textContent = numWord(minItems()) + ' ' + noun(minItems());
-  $('foot-collection').replaceChildren(`${catalog.name}: ${num(catalog.items.length)} ${UI.item_plural}. `, ...(UI.home_links || []).flatMap((l) => [el('a', {href: l.url, target: '_blank', rel: 'noopener noreferrer', text: l.label + ' (opens in a new tab)'}), ' ']));
+  $('foot-collection').replaceChildren(`${countLine()}. `, ...(UI.home_links || []).flatMap((l) => [el('a', {href: l.url, target: '_blank', rel: 'noopener noreferrer', text: l.label + ' (opens in a new tab)'}), ' ']));
   buildSearch();
   let restored = false;
   const draft = loadDraft(draftKey);
