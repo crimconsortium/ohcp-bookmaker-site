@@ -1,9 +1,10 @@
 /* Shared sign-in for the OHCP tools. Uses the design kit's values only. */
 .ohcp-family .ohcp-wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 0 1.25rem; }
-.ohcp-account-btn { flex: none; display: inline-flex; align-items: center; min-height: var(--ohcp-target); padding: 0; margin: 0; background: none; border: 0; border-radius: 0; cursor: pointer; white-space: nowrap; color: var(--ohcp-ink); font: 700 var(--ohcp-text-label)/1.2 var(--ohcp-sans); letter-spacing: var(--ohcp-caps); text-transform: uppercase; text-decoration: underline; text-underline-offset: .35em; }
-.ohcp-account-btn:hover { background: none; text-decoration-thickness: 2px; }
+.ohcp-account-btn { flex: none; align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.25rem; padding: 0 .9rem; margin: calc((var(--ohcp-target) - 2.25rem) / 2) 0; background: var(--ohcp-ink); border: 1px solid var(--ohcp-ink); border-radius: var(--ohcp-radius, 2px); cursor: pointer; white-space: nowrap; color: var(--ohcp-paper); font: 600 var(--ohcp-text-sm)/1.2 var(--ohcp-sans); letter-spacing: 0; text-transform: none; text-decoration: none; }
+/* The person is drawn with gradients: some tools do not allow data: images. */
+.ohcp-account-btn::before { content: ""; width: 1em; height: 1em; background: radial-gradient(circle at 50% 27%, currentColor .23em, transparent .27em), radial-gradient(ellipse .47em .42em at 50% 100%, currentColor 92%, transparent 100%); }
+.ohcp-account-btn:hover { background: var(--ohcp-ink-2); border-color: var(--ohcp-ink-2); color: var(--ohcp-paper); }
 .ohcp-account-btn:focus-visible { outline: 3px solid var(--ohcp-ink); outline-offset: 2px; }
-@media (max-width: 30rem) { .ohcp-account-btn { min-height: 2.1rem; } }
 .ohcp-account { font-family: var(--ohcp-sans); font-size: var(--ohcp-text-sm); line-height: 1.5; max-height: calc(100dvh - 2rem); overflow: auto; width: min(38rem, calc(100% - 2rem)); margin: auto; }
 .ohcp-account [hidden] { display: none; }
 .ohcp-account h2 { margin: 0; font-family: var(--ohcp-serif); font-weight: 600; }

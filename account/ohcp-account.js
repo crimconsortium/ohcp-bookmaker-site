@@ -1,5 +1,5 @@
 // Shared sign-in for the OHCP tools. One file, the same on every tool: it adds "Sign in" to the strip of tools at the top,
-// and "Your work" once someone is signed in. Signing in is optional; if the service cannot be reached, the tool works as before.
+// and "Your account" once someone is signed in. Signing in is optional; if the service cannot be reached, the tool works as before.
 // Settings are on the script tag: data-api (the sign-in service), data-book and data-page (where the tools are).
 // A tool calls OHCP.tool({kind, get, open, clear}) once it is ready and OHCP.changed() after a change.
 (function () {
@@ -132,7 +132,7 @@
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && unsaved()) save(true); });
   addEventListener('beforeunload', e => { const n = unsaved(); if (n && (state === 'failed' || JSON.stringify(n.data).length > 19000)) { save(); e.preventDefault(); } });
 
-  // ---- "Your work", opened over whichever tool the person is in
+  // ---- "Your account", opened over whichever tool the person is in
   function row(i, title) {
     const err = alertLine('');
     const open = btn('Open', () => run(err, [open], async () => {
@@ -141,22 +141,23 @@
       if (tool && tool.kind === i.kind) { await load(i); dlg.close(); } else location.href = HOME[i.kind] + '#open=' + i.id; }));
     open.setAttribute('aria-label', 'Open ' + title);
     const del = btn('Delete', () => sure(i, title), 'ohcp-button--text'); del.setAttribute('aria-label', 'Delete ' + title);
-    return el('div', { className: 'ohcp-account-item' }, el('div', null, p(title), p((i.note ? i.note + '. ' : '') + 'Not public.', 'ohcp-hint'), err), actions(open, del));
+    return el('div', { className: 'ohcp-account-item' }, el('div', null, p(title), p((i.note ? i.note + '. ' : '') + (i.kind === 'book' ? 'Book. ' : '') + 'Not public.', 'ohcp-hint'), err), actions(open, del));
   }
-  const none = (kind, here, link) => el('p', null, 'Nothing yet. ', ...(tool && tool.kind === kind ? [here] : [el('a', { href: HOME[kind], textContent: link }), '.']));
+  const none = (kind, here, link) => el('p', null, kind === 'page' ? 'No page yet. ' : 'No books yet. ', ...(tool && tool.kind === kind ? [here] : [el('a', { href: HOME[kind], textContent: link }), '.']));
   async function work() {
-    if (unsaved()) { show('Your work', p('Saving…')); await save(); if (!dlg.open) return; } if (choosing) return; if (!who) return askEmail();
+    if (unsaved()) { show('Your account', p('Saving…')); await save(); if (!dlg.open) return; } if (choosing) return; if (!who) return askEmail();
     const page = items.find(i => i.kind === 'page'), books = items.filter(i => i.kind === 'book'), kids = [];
     if (state === 'failed') kids.push(p(why, 'ohcp-error'));
     // A tool that is not open to the public yet has no address in the settings, so it is not mentioned.
-    if (HOME.page) kids.push(el('h3', { textContent: 'Your page' }), page ? row(page, 'About You') : none('page', 'Start writing and it is saved here.', 'Tell us about you'));
-    kids.push(el('h3', { textContent: 'Your books' }), ...(books.length ? books.map(b => row(b, b.title)) : [none('book', 'Choose an interview and your book is saved here.', 'Make a book')]));
+    kids.push(el('h3', { textContent: 'Saved work' }));
+    if (HOME.page) kids.push(page ? row(page, 'About You') : none('page', 'Start writing and it is saved here.', 'Tell us about you'));
+    kids.push(...(books.length ? books.map(b => row(b, b.title)) : [none('book', 'Choose an interview and your book is saved here.', 'Make a book')]));
     kids.push(el('h3', { textContent: 'Your name' }));
     if (who.name) kids.push(p(`${who.name}. OHCP has confirmed this name, so you can choose to show it on every tool.`));
     else kids.push(el('p', null, 'Not confirmed. We confirm names so nobody can pose as someone else. ', el('a', { textContent: 'Ask the OHCP team', target: '_blank', rel: 'noopener', href: `mailto:${TEAM}?subject=${encodeURIComponent('Confirm my name for OHCP')}&body=${encodeURIComponent(`My name:\n\nMy sign-in email: ${who.email}\n\nA web page that shows my name and email, if there is one:\n`)}` }), '. They may be able to confirm yours.'));
     const err = alertLine(''), out = btn('Sign out', () => run(err, [out], async () => { if (unsaved()) { await save(); if (choosing) return; if (state === 'failed') { err.textContent = 'What is on this screen is not saved yet, and signing out would lose it. Try again in a moment.'; return; } } await call('DELETE', '/session'); forget(); }));
     kids.push(el('h3', { textContent: 'Signed in as' }), p(who.email), actions(out, btn('Delete my sign-in', removeMe, 'ohcp-button--text')), err);
-    show('Your work', ...kids);
+    show('Your account', ...kids);
   }
   function sure(i, title) {
     const err = alertLine(''), yes = btn('Delete', () => run(err, [yes], async () => { if (busy) await busy; await call('DELETE', `/items/${i.kind}/${i.id}`); items = items.filter(x => x !== i && keyOf(x) !== keyOf(i));
@@ -165,10 +166,10 @@
   }
   function removeMe() {
     const err = alertLine(''), yes = btn('Delete my sign-in', () => run(err, [yes], async () => { await call('DELETE', '/me'); forget(); }), '');
-    show('Delete your sign-in?', p('This erases your email and everything in “Your work”. It cannot be undone.'), p('Anything you have made public stays public.'), actions(yes, btn('Keep it', work)), err);
+    show('Delete your sign-in?', p('This erases your email and everything saved in your account. It cannot be undone.'), p('Anything you have made public stays public.'), actions(yes, btn('Keep it', work)), err);
   }
 
-  function draw() { button.textContent = who ? 'Your work' : 'Sign in'; tell(); }
+  function draw() { button.textContent = who ? 'Your account' : 'Sign in'; tell(); }
   async function start() {
     button = el('button', { type: 'button', className: 'ohcp-account-btn', id: 'ohcp-account', textContent: 'Sign in', onclick: () => (who ? work() : askEmail()) });
     button.style.visibility = 'hidden'; document.querySelector('.ohcp-family .ohcp-wrap').append(button);
@@ -181,7 +182,7 @@
   window.OHCP = {
     signedIn: () => !!who, name: () => who?.name || null, open: () => (who ? work() : askEmail()), changed,
     // What to say about saving, or null when nobody is signed in and the tool should use its own words.
-    status: () => (state === 'out' || state === 'failed' ? why : !who ? null : state === 'saving' ? 'Saving…' : 'Saved to your work.'),
+    status: () => (state === 'out' || state === 'failed' ? why : !who ? null : state === 'saving' ? 'Saving…' : 'Saved to your account.'),
     // kind: 'book' or 'page'. get(): {kind, id, title, note, data} for what is on screen, or null if empty. open(record): show it. clear(): empty the screen.
     tool(t) { tool = t; if (ready) arrive(); },
   };
