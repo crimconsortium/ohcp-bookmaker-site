@@ -2,7 +2,7 @@
 
 These are the files served at https://ohcpbookmaker.crimconsortium.com/.
 
-OHCP Bookmaker is a free tool for making your own edited volume from the [Oral History of Criminology Project](https://www.criminologystories.com/) interviews. You choose interviews, put them in order, write a short introduction and download the book as a web page, EPUB, Word, Markdown or PDF. The book is made in your own browser tab. Nothing you write is sent anywhere.
+OHCP Bookmaker is a free tool for making your own edited volume from the [Oral History of Criminology Project](https://www.criminologystories.com/) interviews. You choose interviews, put them in order, write a short introduction and download the book as a web page, EPUB, Word, Markdown or PDF. The book is made in your own browser tab. Unless you sign in to save it, nothing you write is sent anywhere.
 
 This is a beta. The wording inside the books is a draft and may change.
 

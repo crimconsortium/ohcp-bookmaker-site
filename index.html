@@ -24,6 +24,8 @@
 <link rel="stylesheet" href="design/bookmaker.css">
 <script type="importmap">{"imports":{"@bjorn3/browser_wasi_shim":"./vendor/wasi-shim/index.js"}}</script>
 <script type="module" src="app.js"></script>
+<link rel="stylesheet" href="account/ohcp-account.css">
+<script src="account/ohcp-account.js" data-api="https://ohcpaccount.crimconsortium.com" data-book="https://ohcpbookmaker.crimconsortium.com/"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -163,7 +165,7 @@
       <button type="button" class="btn" id="btn-preview">Preview the book</button>
       <button type="button" class="btn primary" id="btn-build">Make my book</button>
     </div>
-    <p class="hint" id="build-hint">Your book is made on your own computer, in this browser tab. Nothing you write is sent anywhere. To fetch the transcripts you choose, your browser asks this site for their files, as it does for any page; nothing else about your book leaves your computer. The first time, the browser fetches the two converter programs (about <span id="dl-size">37</span> MB), so allow a minute.</p>
+    <p class="hint" id="build-hint">Your book is made on your own computer, in this browser tab. Unless you sign in to save it, nothing you write is sent anywhere. To fetch the transcripts you choose, your browser asks this site for their files, as it does for any page; nothing else about your book leaves your computer. The first time, the browser fetches the two converter programs (about <span id="dl-size">37</span> MB), so allow a minute.</p>
     <div id="progress" class="progress" hidden>
       <p id="progress-text" role="status"></p>
       <progress id="progress-bar" max="100" value="0" aria-labelledby="progress-text"></progress>

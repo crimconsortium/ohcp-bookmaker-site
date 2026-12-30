@@ -1,0 +1,21 @@
+/* Shared sign-in for the OHCP tools. Uses the design kit's values only. */
+.ohcp-family .ohcp-wrap { display: flex; justify-content: space-between; align-items: flex-start; gap: 0 1.25rem; }
+.ohcp-account-btn { flex: none; display: inline-flex; align-items: center; min-height: var(--ohcp-target); padding: 0; margin: 0; background: none; border: 0; border-radius: 0; cursor: pointer; white-space: nowrap; color: var(--ohcp-ink); font: 700 var(--ohcp-text-label)/1.2 var(--ohcp-sans); letter-spacing: var(--ohcp-caps); text-transform: uppercase; text-decoration: underline; text-underline-offset: .35em; }
+.ohcp-account-btn:hover { background: none; text-decoration-thickness: 2px; }
+.ohcp-account-btn:focus-visible { outline: 3px solid var(--ohcp-ink); outline-offset: 2px; }
+@media (max-width: 30rem) { .ohcp-account-btn { min-height: 2.1rem; } }
+.ohcp-account { font-family: var(--ohcp-sans); font-size: var(--ohcp-text-sm); line-height: 1.5; max-height: calc(100dvh - 2rem); overflow: auto; width: min(38rem, calc(100% - 2rem)); margin: auto; }
+.ohcp-account [hidden] { display: none; }
+.ohcp-account h2 { margin: 0; font-family: var(--ohcp-serif); font-weight: 600; }
+.ohcp-account h3 { margin: 1.5rem 0 .25rem; font: 600 var(--ohcp-text-label)/1.3 var(--ohcp-sans); letter-spacing: var(--ohcp-caps); text-transform: uppercase; }
+.ohcp-account p { margin: .5rem 0 0; overflow-wrap: anywhere; }
+.ohcp-account h3 + p { margin-top: 0; }
+.ohcp-account .ohcp-field { margin-top: 1.25rem; }
+.ohcp-account .ohcp-input { width: 100%; }
+.ohcp-account .ohcp-actions { margin-top: 1.25rem; }
+.ohcp-account .ohcp-error:empty { display: none; }
+.ohcp-account-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.ohcp-account-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem 0; border-bottom: var(--ohcp-line); }
+.ohcp-account-item > div:first-child { min-width: 0; }
+.ohcp-account-item p { margin: 0; }
+.ohcp-account-item .ohcp-actions { margin: 0; flex: none; flex-wrap: nowrap; }

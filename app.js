@@ -53,10 +53,13 @@ function changed({keepBuild = false} = {}) {
   if (!keepBuild) dropBuild();
   renderTally(); queueSave();
 }
+// What the shared sign-in says about saving, when someone is signed in. The sign-in is added by make-live-copy.sh and is optional.
+function showSaved() { const s = window.OHCP?.status(); if (s) $('save-status').textContent = s; }
 function queueSave() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     const ok = saveDraft(draftKey, {book, step});
+    window.OHCP?.changed(); if (window.OHCP?.status()) { showSaved(); return; }
     $('save-status').textContent = ok ? 'Saved in this browser only, ' + new Date().toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}) + '.'
       : 'Not kept between visits here. Use “Save book file” to keep your work.';
   }, 400);
@@ -324,6 +327,15 @@ async function start() {
   const from = location.hash.slice(1); go(STEPS.includes(from) ? from : (restored && draft.step) || 'choose', {focus: false, push: false});
   if (restored) notice(`Welcome back. Your book in progress (${num(book.items.length)} ${noun(book.items.length)}) was kept in this browser.`);
   import('./lib/convert.js').then((c) => c.downloadSize()).then((s) => { $('dl-size').textContent = Math.round((s.pandoc + s.typst) / 1048576); }).catch(() => {});
+  if (window.OHCP) {
+    const empty = () => !book.items.length && !book.title && !book.subtitle && !book.introduction && !book.editor && !book.about_editor;
+    let wasIn = false;
+    document.addEventListener('ohcp-account', () => { const s = window.OHCP.signedIn(); if (s || window.OHCP.status()) showSaved(); else if (wasIn) queueSave(); wasIn = s; }); showSaved();
+    window.OHCP.tool({kind: 'book',
+      get: () => (empty() ? null : {kind: 'book', id: book.id, title: book.title.trim() || 'Untitled book', note: `${num(book.items.length)} ${noun(book.items.length)}`, data: JSON.parse(serialise(book))}),
+      open: (r) => { setBook(parseBookFile(JSON.stringify(r.data), catalog).book); $('notice').hidden = true; go(book.items.length ? 'arrange' : 'choose'); },
+      clear: () => { startNew(); $('notice').hidden = true; }});
+  }
   window.bookmaker = {ready: true, getBook: () => JSON.parse(serialise(book)), getBuilt: () => built};
 }
 start().catch((e) => { console.error(e); $('loading').textContent = 'The collection could not be loaded. Reload the page to try again.'; });
