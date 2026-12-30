@@ -179,7 +179,7 @@
     clearTimeout(slow); button.style.visibility = ''; ready = true; await arrive();
   }
   window.OHCP = {
-    signedIn: () => !!who, open: () => (who ? work() : askEmail()), changed,
+    signedIn: () => !!who, name: () => who?.name || null, open: () => (who ? work() : askEmail()), changed,
     // What to say about saving, or null when nobody is signed in and the tool should use its own words.
     status: () => (state === 'out' || state === 'failed' ? why : !who ? null : state === 'saving' ? 'Saving…' : 'Saved to your work.'),
     // kind: 'book' or 'page'. get(): {kind, id, title, note, data} for what is on screen, or null if empty. open(record): show it. clear(): empty the screen.
